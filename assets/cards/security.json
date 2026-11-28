@@ -25,7 +25,7 @@
         {
             "id": "security-4",
             "question": "What is TLS?",
-            "answer": "TLS is a protocol that provides secure communication over a network.",
+            "answer": "Transport Layer Security (TLS) protects data in transit with encryption and integrity checks, and authenticates the server when its certificate is correctly validated. Client certificate authentication is optional and is used in mutual TLS.",
             "questionImage": "",
             "answerImage": ""
         },
@@ -278,6 +278,55 @@
             "id": "security-40",
             "question": "What is OWASP Top 10:2025 A10, Mishandling of Exceptional Conditions?",
             "answer": "Mishandling exceptional conditions includes unsafe behavior during errors, resource exhaustion, or unexpected states, such as failing open or exposing sensitive details. Handle errors consistently, fail safely, set resource limits, and test failure paths.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "security-41",
+            "question": "What is role-based access control (RBAC)?",
+            "answer": "RBAC assigns permissions to roles and assigns those roles to users or service identities. For example, a viewer can read invoices while a billing administrator can also modify them. Access still depends on the scope of the role assignment.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "security-42",
+            "question": "Why must RBAC role assignments have a scope in a multi-tenant application?",
+            "answer": "A user can be an administrator in tenant A and a viewer in tenant B. Authorization must evaluate the identity, role, action, and target tenant or resource together; a tenant-level administrator role must not imply platform-wide access.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "security-43",
+            "question": "What is role explosion in RBAC?",
+            "answer": "Role explosion occurs when many combinations of permissions and contextual rules require too many specialized roles. Keep roles aligned with stable responsibilities and use resource relationships or attribute-based policies where roles alone become unwieldy.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "security-44",
+            "question": "What happens during a typical TLS 1.3 handshake?",
+            "answer": "The peers negotiate connection parameters and usually perform an ephemeral key exchange. The server proves its identity using a certificate and signature, the client validates them, and both derive symmetric traffic keys. The certificate is not used to encrypt every application message.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "security-45",
+            "question": "What must a TLS client check when validating a server certificate?",
+            "answer": "Check that the certificate chains to a trusted authority, is within its validity period, matches the requested hostname, and is suitable for server authentication. Apply revocation checks according to policy. Disabling validation can allow an attacker to impersonate the server despite encryption.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "security-46",
+            "question": "Does HTTPS protect traffic between a TLS-terminating load balancer and its backend?",
+            "answer": "Not automatically. HTTPS protects the client-to-load-balancer connection, but the backend connection is separate. Use TLS on that hop too when required, validate the backend certificate, and use mTLS if both peers need certificate-based authentication.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "security-47",
+            "question": "Does TLS replace authorization or encryption at rest?",
+            "answer": "No. TLS protects data while it travels between its endpoints, not after an endpoint decrypts or stores it. Applications still need authorization, secure storage, and tenant isolation; an authenticated TLS peer is not automatically allowed to access every resource.",
             "questionImage": "",
             "answerImage": ""
         }

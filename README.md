@@ -82,7 +82,7 @@ A card is due when its next review date has passed. Cards you have never reviewe
 | Architecture & Operations | Microservices vs Monolith, Service Discovery, Configuration Management, Deployment Strategies |
 | Reliability & Security | Fault Tolerance, Observability, SLA SLO SLI, Security |
 | System Design | System Design Scenarios |
-| AI & Machine Learning | Machine Learning |
+| AI & Machine Learning | Machine Learning, Generative AI Engineering |
 
 Topics not listed in a category appear under **Other**. Categories are defined in [lib/domain/topic_categories.dart](lib/domain/topic_categories.dart).
 
@@ -124,6 +124,21 @@ flutter run -d chrome
 # or serve it and open http://localhost:8080 in any browser
 flutter run -d web-server --web-port 8080
 ```
+
+### GitHub Pages
+
+In the repository settings, open **Pages** and select **GitHub Actions** as the
+build and deployment source. Push to `main` or run the **Deploy to GitHub Pages**
+workflow manually. The workflow tests and builds the app with the correct base
+path, then publishes it to the URL shown in the deployment. For a project named
+`learninator`, the usual URL is `https://<username>.github.io/learninator/`.
+
+On the web, review progress is stored in the browser's local storage through
+`shared_preferences`. It persists across reloads and deployments at the same
+origin, but is not synchronized with Android, other browsers or devices. Clearing
+site data or using a private browsing session can delete it. Browsers can also
+restrict or evict local storage, so it is not a backup. Sites on the same origin
+share storage; changing the domain or protocol creates a separate store.
 
 **Android phone**
 

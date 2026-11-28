@@ -42,6 +42,8 @@ const Map<String, List<String>> topicCategories = {
   ],
   'Architecture & Operations': [
     'Microservices vs Monolith',
+    'Multi-Tenancy',
+    'DAGs and Workflow Orchestration',
     'Service Discovery',
     'Configuration Management',
     'Deployment Strategies',
@@ -57,6 +59,7 @@ const Map<String, List<String>> topicCategories = {
   ],
   'AI & Machine Learning': [
     'Machine Learning',
+    'Generative AI Engineering',
   ],
 };
 

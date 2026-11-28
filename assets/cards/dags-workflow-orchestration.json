@@ -1,0 +1,47 @@
+{
+    "topicName": "DAGs and Workflow Orchestration",
+    "cards": [
+        {
+            "id": "dag-1",
+            "question": "What is a directed acyclic graph (DAG)?",
+            "answer": "A DAG is a graph whose edges have a direction and contain no directed cycles. Following the arrows can never lead back to the starting vertex. DAGs commonly represent dependencies between tasks, computations, or build targets.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "dag-2",
+            "question": "How does a DAG represent a workflow?",
+            "answer": "Nodes represent tasks and directed edges represent dependencies. If A -> B means B requires A to succeed, B becomes eligible after A succeeds. Real orchestrators may also support other trigger rules, such as running cleanup after a failure.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "dag-3",
+            "question": "What is a topological ordering of a DAG?",
+            "answer": "An ordering in which each node appears before every node it points to. A directed graph has a topological ordering if and only if it is acyclic. The ordering may not be unique, and computing it takes O(V + E) time with standard algorithms.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "dag-4",
+            "question": "Which tasks in a DAG can run in parallel?",
+            "answer": "Tasks whose dependencies have been satisfied can run concurrently if capacity and resource constraints allow it. For A -> B, A -> C, B -> D, and C -> D, B and C can run in parallel after A, while D waits for both.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "dag-5",
+            "question": "What is the critical path of a workflow DAG?",
+            "answer": "The dependency path with the longest total task duration. Assuming sufficient resources and no extra delays, it sets a lower bound on completion time. Speeding up tasks outside that path may not shorten the workflow, and resource contention can make actual execution longer.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "dag-6",
+            "question": "Does a DAG guarantee exactly-once task effects?",
+            "answer": "No. A DAG describes dependencies, not delivery or execution guarantees. Retries after failures can repeat a task whose side effects already happened. Use idempotent operations, deduplication keys, or transactional coordination, and define retry and downstream failure behavior explicitly.",
+            "questionImage": "",
+            "answerImage": ""
+        }
+    ]
+}

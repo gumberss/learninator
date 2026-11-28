@@ -175,6 +175,41 @@
             "answer": "Each active connection consumes database and application resources, and too many concurrent queries can overload the database, increase contention, and worsen latency. A pool cap limits concurrency and protects the database; size it to the database's capacity and workload, and account for the combined pool sizes across all application instances.",
             "questionImage": "",
             "answerImage": ""
+        },
+        {
+            "id": "dbdesign-26",
+            "question": "What is row-level security (RLS)?",
+            "answer": "RLS is a database feature that applies policies to control which rows an identity can read or modify. In a shared multi-tenant table, a policy can restrict access to rows whose tenant_id matches the request's trusted tenant context.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "dbdesign-27",
+            "question": "How does RLS differ from RBAC?",
+            "answer": "RBAC determines permissions through roles, while RLS restricts access to individual rows. They can work together: a support role may have permission to query invoices, but an RLS policy limits which tenants' invoice rows that role can access.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "dbdesign-28",
+            "question": "What must RLS policies enforce for writes as well as reads?",
+            "answer": "Policies must control which existing rows can be updated or deleted and validate the resulting rows on inserts and updates. Otherwise a client might insert data for another tenant or change a row's tenant_id to move it across the isolation boundary.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "dbdesign-29",
+            "question": "Why is connection pooling a risk for tenant context used by RLS?",
+            "answer": "A reused database connection can retain a previous request's tenant context. Set trusted context for every transaction, prefer transaction-local settings where supported, and ensure cleanup on success and failure. Never treat a client-supplied tenant ID alone as proof of membership.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "dbdesign-30",
+            "question": "What can undermine RLS as a tenant-isolation control?",
+            "answer": "Privileged roles, ownership rules, and privileged execution paths may bypass policies depending on the database. Use a least-privileged application role, verify engine-specific behavior, and test cross-tenant reads and writes. RLS does not protect caches, object storage, or other systems outside its scope.",
+            "questionImage": "",
+            "answerImage": ""
         }
     ]
 }

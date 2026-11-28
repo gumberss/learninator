@@ -1,0 +1,481 @@
+{
+    "topicName": "Generative AI Engineering",
+    "cards": [
+        {
+            "id": "genai-1",
+            "question": "How does an autoregressive language model generate text?",
+            "answer": "It predicts a probability distribution for the next token given the preceding context, selects a token, and repeats. It produces a sequence conditioned on its input; likely text is not necessarily true or supported by evidence.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-2",
+            "question": "What does self-attention do in a transformer?",
+            "answer": "Self-attention combines information from tokens in a sequence using learned queries, keys, and values. In an autoregressive decoder, causal masking prevents each position from attending to future tokens during prediction.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-3",
+            "question": "How do temperature and top-p affect language model sampling?",
+            "answer": "Temperature changes the sharpness of the token probability distribution; higher values generally produce more varied choices. Top-p samples from a smallest set of tokens whose cumulative probability reaches the chosen threshold. Neither setting guarantees factuality, and exact behavior depends on the provider.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-4",
+            "question": "How do pretraining, supervised fine-tuning, and preference optimization differ?",
+            "answer": "Pretraining learns broad patterns from large datasets, often through next-token prediction. Supervised fine-tuning trains on example inputs and desired outputs. Preference optimization adjusts behavior using preference or reward signals; each stage depends on data quality and can introduce trade-offs.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-5",
+            "question": "What is RLHF, and how does DPO differ?",
+            "answer": "Reinforcement learning from human feedback commonly trains a reward model from human preferences and optimizes a policy against it, often with a constraint relative to a reference model. Direct preference optimization trains on preferred and dispreferred responses without a separate online RL loop or explicit reward-model training in its standard form.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-6",
+            "question": "What is LoRA in model fine-tuning?",
+            "answer": "Low-rank adaptation trains small low-rank weight updates while keeping the base model weights frozen. This reduces trainable parameters and adapter storage, but still requires suitable data, compute, evaluation, and serving support. It does not automatically prevent forgetting or unsafe behavior.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-7",
+            "question": "When should you choose prompting, RAG, or fine-tuning?",
+            "answer": "Start with prompting for task instructions and examples. Use RAG when answers need external or frequently changing evidence. Consider fine-tuning for repeatable behavior, domain style, or specialized tasks after evaluating simpler approaches. Fine-tuning is not a reliable substitute for access to current, verifiable facts.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-8",
+            "question": "What are context-window and attention limitations in LLM applications?",
+            "answer": "The context window bounds the tokens available for instructions, history, retrieved material, and output. A larger window does not guarantee that the model will use every detail reliably. Select and order relevant context, test long inputs, and reserve space for the response and tool calls.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-9",
+            "question": "What are prefill, decoding, and the KV cache in LLM inference?",
+            "answer": "Prefill processes the input context to establish attention state; decoding then generates output tokens sequentially. A key-value cache stores prior attention keys and values to avoid recomputing them at each decoding step. Cache memory grows with context and concurrent sequences, affecting serving capacity.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-10",
+            "question": "What is model quantization, and what is its trade-off?",
+            "answer": "Quantization represents model weights and sometimes activations or KV cache with fewer bits, reducing memory use and potentially improving inference throughput. Quality and speed depend on the method, model, hardware, and implementation. Measure task accuracy and latency against the unquantized baseline.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-11",
+            "question": "What are the ingestion and query stages of a RAG pipeline?",
+            "answer": "Ingestion parses, cleans, chunks, enriches, and indexes source content with provenance and access metadata. At query time the system retrieves authorized candidates, optionally reranks them, constructs context, and generates an answer. Both stages need versioning, monitoring, and evaluation.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-12",
+            "question": "How does chunk size affect RAG retrieval?",
+            "answer": "Small chunks can improve retrieval precision but lose surrounding context. Large chunks preserve context but can dilute relevance and consume more tokens. Choose boundaries based on document structure and answer granularity; evaluate chunk size and overlap on representative queries.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-13",
+            "question": "Why are parsing and metadata important during RAG ingestion?",
+            "answer": "Poor extraction can lose table structure, reading order, headings, or text in scanned pages before retrieval even begins. Preserve source identifiers, locations, versions, timestamps, and access labels so results can be filtered, cited, updated, and traced back to the source.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-14",
+            "question": "How do lexical and dense retrieval complement each other?",
+            "answer": "Lexical search such as BM25 matches terms and can excel on exact identifiers or rare words. Dense embeddings capture semantic similarity and can help with paraphrases. Hybrid retrieval combines candidate lists or scores; evaluate the fusion and filters on the actual workload.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-15",
+            "question": "What is reciprocal rank fusion (RRF)?",
+            "answer": "RRF combines ranked result lists by summing a score such as 1 / (k + rank) for each document across lists. It uses rank rather than raw scores, making it useful when lexical and vector scores are not directly comparable. The constant k and candidate limits influence results.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-16",
+            "question": "What is a reranker in a RAG pipeline?",
+            "answer": "A reranker scores a query together with each retrieved candidate and reorders a limited set of results before context construction. Cross-encoder rerankers can capture fine-grained relevance but add latency and cost. They cannot recover evidence missing from the initial candidates.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-17",
+            "question": "What is approximate nearest-neighbor (ANN) search?",
+            "answer": "ANN indexes find likely nearby vectors without exhaustively comparing every vector. Index parameters trade recall for latency, memory, and indexing cost. Measure recall against exact search on representative data, including the effects of metadata filters and tenant isolation.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-18",
+            "question": "What can go wrong when changing an embedding model?",
+            "answer": "Vectors from different models or versions are generally not comparable, even if they have the same dimension. Re-embed and rebuild or version the index, use matching query and document encoders, and evaluate retrieval before switching traffic. Keep a rollback path and handle updates during migration.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-19",
+            "question": "How should RAG enforce document access control?",
+            "answer": "Resolve the authenticated caller's permissions and enforce them in the retrieval layer for every query, including reranking and context assembly. Do not rely on the model to hide restricted text. Propagate permission changes and deletions to indexes and caches, and test cross-tenant access.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-20",
+            "question": "How do you keep a RAG index consistent with changing source documents?",
+            "answer": "Track source versions and ingest updates and deletions through reliable events or reconciliation jobs. Replace or tombstone stale chunks, propagate permissions, and make processing idempotent. Monitor indexing lag and account for the period when a source and index may disagree.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-21",
+            "question": "How do you distinguish a retrieval failure from a generation failure in RAG?",
+            "answer": "Inspect whether the authorized retrieved context contains the evidence needed to answer. If not, investigate ingestion, filters, search, or ranking. If evidence is present but the answer misuses or ignores it, investigate context construction, instructions, or generation. Test each stage and the end-to-end system separately.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-22",
+            "question": "Why do citations not automatically make a RAG answer trustworthy?",
+            "answer": "A citation may point to irrelevant, outdated, inaccessible, or contradictory material, or fail to support the specific claim. Preserve source provenance, verify that cited passages actually support claims, respect access controls, and allow the system to say when evidence is insufficient.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-23",
+            "question": "What do recall@k and precision@k measure in retrieval evaluation?",
+            "answer": "Recall@k is the fraction of all relevant items found among the top k results. Precision@k is the fraction of the top k results that are relevant. They require relevance labels and answer different questions: coverage versus the concentration of useful results.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-24",
+            "question": "What do MRR and nDCG measure in search evaluation?",
+            "answer": "Mean reciprocal rank averages the reciprocal rank of the first relevant result, emphasizing how soon a relevant item appears. Normalized discounted cumulative gain measures ranking quality using relevance grades and gives higher-ranked items more weight. Choose metrics that match the user's retrieval task.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-25",
+            "question": "How should you build an evaluation dataset for a generative AI feature?",
+            "answer": "Collect representative, permissioned examples across common tasks and important edge cases, including unanswerable and adversarial inputs. Define expected outcomes or rubrics and slice labels. Keep a held-out test set separate from examples used to tune prompts, models, or retrieval.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-26",
+            "question": "How do correctness, groundedness, and relevance differ in answer evaluation?",
+            "answer": "Correctness asks whether an answer is factually or task-wise right. Groundedness asks whether its claims are supported by the supplied evidence. Relevance asks whether it addresses the user's question. An answer can be grounded in an outdated source yet incorrect, or correct but unsupported by the retrieved context.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-27",
+            "question": "What are the risks of using an LLM as an evaluation judge?",
+            "answer": "Judges can favor verbosity or position, misunderstand rubrics, share biases with the evaluated model, or be influenced by adversarial content. Use explicit criteria, randomized answer order for pairwise comparisons, blinded labels, and calibration against human judgments. Measure agreement and audit failures.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-28",
+            "question": "How should you compare two AI systems when outputs are variable?",
+            "answer": "Run both on the same held-out cases with controlled settings, repeat runs where variance matters, and compare paired results by meaningful slices. Report uncertainty or confidence intervals and inspect regressions, not only an overall average. Define practical quality, cost, and latency thresholds before deciding.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-29",
+            "question": "How do offline and online evaluations complement each other?",
+            "answer": "Offline evaluations provide repeatable comparisons on curated cases before release. Online experiments and production monitoring measure behavior with real users and traffic, subject to privacy, safety, and experiment controls. Offline scores can miss distribution shifts; online feedback can be noisy or biased.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-30",
+            "question": "How should you evaluate an agent beyond its final answer?",
+            "answer": "Measure task success and inspect tool selections, argument validity, authorization, side effects, step count, latency, cost, and recovery from failures. Use realistic environments with controlled external state and adversarial cases. A plausible final response does not prove that the correct actions were taken.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-31",
+            "question": "What is evaluation data leakage in an AI benchmark?",
+            "answer": "Leakage occurs when test examples or their answers influence model, prompt, or retrieval tuning, inflating reported performance. Keep tuning and held-out sets separate, deduplicate related examples, track dataset provenance, and refresh evaluations when repeated experimentation overfits the benchmark.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-32",
+            "question": "What are structured outputs, and what do they not guarantee?",
+            "answer": "Structured output mechanisms constrain a response to a format or schema, such as JSON with specified fields, depending on provider support. Schema compliance does not establish factual correctness, authorization, or business validity. Validate parsed values and cross-field rules before using them.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-33",
+            "question": "What makes an agent tool interface reliable?",
+            "answer": "Give each tool a clear purpose, narrow typed inputs, meaningful errors, and explicit side effects. Validate arguments and permissions outside the model, apply timeouts, and return bounded results. Expose only necessary tools and test ambiguous requests, invalid arguments, and dependency failures.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-34",
+            "question": "Why should agent tool calls with side effects use idempotency controls?",
+            "answer": "Timeouts and retries can cause an action such as a payment or ticket creation to run more than once. Use durable idempotency keys and record the outcome so retries return the original result. Confirm ambiguous outcomes with the target system; a model's memory alone is not a deduplication mechanism.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-35",
+            "question": "How can you bound an agent loop?",
+            "answer": "Set limits on steps, time, token use, cost, retries, and concurrent tool calls. Define success and failure conditions, detect repeated actions, and return a useful partial result or escalate when limits are reached. These controls belong in application code, not just in a prompt.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-36",
+            "question": "When should an agent require human approval?",
+            "answer": "Require approval for actions with material or irreversible consequences, such as sending funds, deleting data, or publishing externally, according to risk policy. Show the proposed action and scope, bind approval to those exact parameters, recheck authorization, and log the decision before execution.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-37",
+            "question": "How do short-term context and persistent agent memory differ?",
+            "answer": "Short-term context supports the current interaction and is bounded by the model's context window. Persistent memory stores selected information across interactions, requiring identity scoping, consent, retention, deletion, and access controls. Summaries and retrieved memories can be stale or wrong and should not override trusted instructions.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-38",
+            "question": "What is prompt injection in a RAG or agent system?",
+            "answer": "Prompt injection is untrusted content attempting to alter model behavior, for example a retrieved page telling an agent to reveal secrets or call a tool. It can arrive through documents, tool results, or messages. Treat external content as data, enforce permissions outside the model, and test adversarial inputs; delimiters alone are not a security boundary.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-39",
+            "question": "How can an AI agent accidentally exfiltrate sensitive data?",
+            "answer": "An attacker-controlled document or tool result may persuade the agent to include private context in a network request or other output. Reduce exposure with least-privilege tools, scoped data access, egress controls, secret isolation, and approval for sensitive actions. Validate destinations and content outside the model.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-40",
+            "question": "Why is an MCP server not automatically safe just because it uses a standard protocol?",
+            "answer": "MCP standardizes how clients discover and use capabilities; it does not make server implementations, tool descriptions, or returned content trustworthy. Review server provenance, scope credentials and permissions, validate calls, isolate sensitive tools, and treat responses as untrusted input.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-41",
+            "question": "What belongs in a trace for a production AI request?",
+            "answer": "Record correlated timings and outcomes for retrieval, model calls, tool calls, and generation, along with relevant model, prompt, and index versions, token usage, and errors. Apply access controls, sampling, redaction, and retention limits: prompts and tool results may contain sensitive data.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-42",
+            "question": "What are time to first token and inter-token latency?",
+            "answer": "Time to first token measures elapsed time until generation begins; inter-token latency measures the delay between output tokens. Both shape the streaming experience, while total latency includes retrieval, tools, queueing, and generation. Track percentiles and workload sizes, not just averages.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-43",
+            "question": "What is the difference between prompt caching and semantic response caching?",
+            "answer": "Prompt caching reuses provider or serving-system computation for matching prompt prefixes where supported. Semantic response caching reuses a previous answer for a similar request. Semantic reuse can return stale, incorrect, or unauthorized content, so scope by identity and permissions, control freshness, and evaluate equivalence carefully.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-44",
+            "question": "How do you handle provider rate limits and transient failures in an AI service?",
+            "answer": "Use bounded retries with exponential backoff and jitter for retryable failures, respecting rate-limit guidance and a total deadline. Limit concurrency and queue size, provide fallbacks where appropriate, and avoid retrying non-idempotent side effects blindly. Monitor throttling, latency, and cost.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-45",
+            "question": "How should you evaluate a multimodal AI application?",
+            "answer": "Use representative inputs for each modality and combinations, including poor-quality images, audio, or document layouts when relevant. Evaluate task correctness, grounding, safety, and accessibility; check whether failures arise in extraction, retrieval, or generation. Protect sensitive media and account for modality-specific latency and cost.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-46",
+            "question": "What is test-time compute in reasoning-oriented models?",
+            "answer": "Test-time compute is additional inference work used to improve a result, such as generating and checking candidate solutions or allocating more reasoning steps. It can increase latency and cost without guaranteeing correctness. Evaluate quality gains and resource limits for each task rather than assuming more computation always helps.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-47",
+            "question": "What is distillation in generative AI?",
+            "answer": "Distillation trains a smaller student model using outputs, probabilities, or other signals from a teacher model, sometimes alongside labeled data. It can reduce serving cost and latency, but the student may inherit teacher errors and lose capabilities. Evaluate on held-out tasks and verify rights to use the training data and outputs.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-48",
+            "question": "What is a mixture-of-experts (MoE) model?",
+            "answer": "An MoE model uses a router to select a subset of specialized expert networks for each token, rather than activating every expert on every token. This can increase total parameter capacity without proportional active computation, but routing, memory, communication, and load balancing affect actual serving costs.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-49",
+            "question": "Why should an AI evaluation run capture an immutable experiment snapshot?",
+            "answer": "Record the exact dataset, cases, evaluator configuration, judge prompt, application version, model settings, and relevant retrieval versions used for the run. Otherwise later edits can make a comparison impossible to interpret. A snapshot supports reproducibility, but nondeterministic models and external services can still produce different results.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-50",
+            "question": "Why must an inapplicable evaluator not be counted as a pass?",
+            "answer": "A budget evaluator cannot assess a case that has no budget expectation. Mark it not applicable and exclude it from the pass rate instead of counting it as successful. Report evaluator errors and missing coverage separately, so a score based on few checks is not mistaken for comprehensive quality.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-51",
+            "question": "Why can averaging evaluation scores hide a critical AI failure?",
+            "answer": "Strong scores on style or relevance can mask a failed safety, authorization, or factuality requirement. Use explicit mandatory gates for critical criteria, report each dimension and case, and separately track evaluator errors. An aggregate score is useful for trends but should not override hard requirements.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-52",
+            "question": "How can failure injection test an AI evaluation suite?",
+            "answer": "Deliberately inject representative failures, such as a retrieval miss, an unsupported claim, a wrong tool argument, a redundant call, or a provider timeout. Check that the appropriate evaluators detect them and distinguish the cause. Passing injected cases tests the evaluation mechanism, not the real model's overall quality.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-53",
+            "question": "Why is a simulated provider useful but insufficient for evaluating an AI application?",
+            "answer": "A deterministic simulator supports repeatable tests of orchestration, error handling, and evaluator plumbing without external calls. Its answers, latency, and costs may be simulated rather than representative. Use clearly labeled results and separately evaluate real models on suitable cases before making quality or performance claims.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-54",
+            "question": "How can production traces improve an AI evaluation dataset?",
+            "answer": "Sample and review traces for recurring failures, unusual inputs, and underserved slices; turn suitable cases into labeled regression tests. Obtain appropriate permission, redact sensitive data, deduplicate examples, and version their provenance. Keep a separate held-out set so tuning on promoted cases does not inflate final quality estimates.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-55",
+            "question": "How should an agent resume after waiting for human approval?",
+            "answer": "Persist the exact proposed invocation and its checkpoint before pausing, then release the worker instead of holding a process open. On resume, enforce the original deadline and recheck approval, identity, permissions, and the action's binding before dispatch. Do not silently regenerate different arguments and reuse the approval.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-56",
+            "question": "Why is consuming an agent's approval not proof that an external action completed?",
+            "answer": "A worker may crash after consuming approval but before recording a tool result, and a database transaction usually cannot atomically include an external service. Treat the outcome as uncertain; reconcile with the target system and retry only when its idempotency contract makes that safe. Do not promise universal exactly-once side effects.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-57",
+            "question": "How can separation of duties strengthen approval for an agent action?",
+            "answer": "Require an authorized reviewer distinct from the requester, scope both identities to the appropriate tenant and action, and revalidate grants at dispatch. Bind the decision to the exact invocation and tool version. Different account identities do not by themselves prove that two different people approved and requested it.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-58",
+            "question": "How can conversation compaction preserve context without deleting history?",
+            "answer": "Summarize older messages into a versioned context summary and retain recent turns verbatim for the model, while keeping the original transcript in durable storage. Summaries can omit or distort facts, so test quality, preserve provenance where useful, and report when the remaining content cannot fit the budget.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-59",
+            "question": "Why use optimistic concurrency when updating a conversation summary?",
+            "answer": "Two concurrent requests can summarize different versions of the same history; an older result might overwrite a newer one. Store a version or covered-message boundary and apply the update only if the expected version still matches. On conflict, reload and recompute or safely abandon the stale summary.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-60",
+            "question": "How should an agent report an incomplete search across paginated tool results?",
+            "answer": "Follow continuation cursors within explicit time, call, and output budgets, and preserve enough information to know which pages were checked. If a budget or dependency failure stops the investigation, report that it is incomplete rather than claiming no match exists. A model-directed search alone does not guarantee exhaustive coverage.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-61",
+            "question": "Why should an AI provider fallback be explicit and capability-aware?",
+            "answer": "Providers and models can differ in tool calling, output constraints, context size, data handling, latency, and price. Select a fallback only if it meets the task's required capabilities and policy, record which model actually served the request, and evaluate its behavior. Silent fallback can change quality or security assumptions.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-62",
+            "question": "Why should a RAG assistant use transactional APIs for live prices and availability?",
+            "answer": "Retrieved documents and search indexes can be stale and are suitable for advisory information, not guarantees of current inventory or price. Use authorized domain APIs for fresh availability and a quote, then bind user confirmation to the exact quote and expiry. Revalidate before committing an irreversible action.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-63",
+            "question": "How do MCP and native model function calling differ?",
+            "answer": "Native function calling lets a model integration describe tools and return proposed calls. MCP is a protocol for clients to discover and invoke capabilities across compatible servers. Either approach still needs application-controlled identity, authorization, argument validation, and side-effect safeguards.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-64",
+            "question": "What is continual learning and what is catastrophic forgetting?",
+            "answer": "Continual learning updates a model as new tasks or data arrive. Catastrophic forgetting occurs when those updates degrade performance on previously learned tasks. Evaluate both new and old capabilities on held-out data; replay, regularization, and separate adapters are possible mitigations, not guarantees.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-65",
+            "question": "How can experience replay help continual learning?",
+            "answer": "Training mixes selected earlier examples with new data to help retain prior capabilities. Selection, balance, privacy, and licensing matter: a biased replay set can still leave important tasks forgotten. Replay is a training method; storing agent conversation history alone does not update model weights.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-66",
+            "question": "What are the risks of training an AI model during idle periods on generated data?",
+            "answer": "Offline training can use spare capacity, but synthetic examples can repeat model errors, amplify bias, or cause forgetting. Curate and validate data, protect private information, compare against a fixed baseline on held-out tasks, and deploy only after approval with a rollback path. Idle-time training does not automatically improve a model.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-67",
+            "question": "When can an LLM interpret a request while deterministic code performs the actual search?",
+            "answer": "A model can translate natural language into a validated, bounded filter schema; trusted code then applies authorization, queries authoritative data, and ranks or formats results. Reject unsupported fields and ambiguous or invalid criteria. This limits model authority, but extraction errors still require evaluation and clarification.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "genai-68",
+            "question": "Why should an AI-assisted search distinguish unknown attributes from false ones?",
+            "answer": "Missing evidence for a place's Wi-Fi, opening hours, or rating does not prove that the attribute is false or true. Preserve an explicit unknown state and define whether unknown results satisfy each filter. Show the source and freshness instead of letting the model invent missing facts.",
+            "questionImage": "",
+            "answerImage": ""
+        }
+    ]
+}

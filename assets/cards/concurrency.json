@@ -105,6 +105,90 @@
             "answer": "Acquire locks in a consistent global order, use timeouts or try-lock, keep lock scopes small, and avoid holding one lock while waiting for another.",
             "questionImage": "",
             "answerImage": ""
+        },
+        {
+            "id": "concurrency-16",
+            "question": "What is a lease in a distributed system?",
+            "answer": "A lease is a time-limited grant of permission, such as exclusive ownership of a resource. It expires unless renewed, allowing another client to take over without waiting for the previous holder to release it.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "concurrency-17",
+            "question": "How does a lease differ from a lock without expiration?",
+            "answer": "A lock without expiration can remain held after its owner crashes unless another recovery mechanism releases it. A lease expires automatically, improving recovery, but its former holder may still be running after losing ownership.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "concurrency-18",
+            "question": "Where are leases commonly used?",
+            "answer": "Leases are used for leader election, worker ownership of job partitions, and distributed locks. A coordinator grants temporary ownership and allows reassignment after expiration.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "concurrency-19",
+            "question": "What should a client do when it cannot confirm lease renewal?",
+            "answer": "Treat ownership as uncertain and stop initiating protected operations before its conservative local validity deadline. Renewal must verify that the client still owns the lease; delayed responses and in-flight requests still require resource-side protection.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "concurrency-20",
+            "question": "Why can a lease alone fail to prevent conflicting writes?",
+            "answer": "A holder can pause because of garbage collection or lose network connectivity until its lease expires. Another client acquires ownership, but the old holder can resume or a delayed write can arrive. Lease expiration does not cancel that process or its requests.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "concurrency-21",
+            "question": "What is a fencing token?",
+            "answer": "A fencing token is a strictly increasing ownership generation issued on each successful acquisition for a protected resource. Clients include it with protected operations so the resource can reject requests from older ownership generations.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "concurrency-22",
+            "question": "How must a protected resource validate fencing tokens?",
+            "answer": "It must atomically compare the request token with the highest accepted token, reject lower tokens, and record a higher token together with the operation. Equal tokens can allow multiple operations by the same holder. The high-water mark must survive failures that preserve the protected data.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "concurrency-23",
+            "question": "How does fencing stop a paused lease holder from overwriting a newer owner's work?",
+            "answer": "Client A acquires token 41 and pauses. Its lease expires, and client B acquires token 42 and writes successfully. When A resumes and sends a write with token 41, the resource rejects it because it has already accepted token 42.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "concurrency-24",
+            "question": "Does a fencing token prove that a lease is still valid?",
+            "answer": "No. A highest-seen-token check rejects old holders only after the resource observes a newer token. It does not check lease expiration. If expired holders must be rejected even before a newer token arrives, additional resource-side ownership validation is needed.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "concurrency-25",
+            "question": "Why is a random lock-owner ID not enough to act as a fencing token?",
+            "answer": "A random ID distinguishes owners and can prevent one client from releasing another client's lock, but it does not order ownership generations. Fencing requires an authoritative, strictly increasing value, such as a suitable consensus-backed revision, that is not reused after failover.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "concurrency-26",
+            "question": "What timing trade-offs matter when configuring a lease?",
+            "answer": "Short leases speed up takeover but need more frequent renewals and are more sensitive to pauses and network delays. Long leases reduce renewal traffic but delay recovery. Use conservative elapsed-time deadlines and account for clock drift; arbitrary wall-clock timestamps are not reliable fencing tokens.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "concurrency-27",
+            "question": "Do fencing tokens replace idempotency keys?",
+            "answer": "No. Fencing rejects operations from older ownership generations, while idempotency keys prevent duplicate effects when an operation is retried. Requests with the same fencing token can still be duplicated or reordered, requiring separate deduplication or sequencing when needed.",
+            "questionImage": "",
+            "answerImage": ""
         }
     ]
 }

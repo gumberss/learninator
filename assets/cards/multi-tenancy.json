@@ -1,0 +1,47 @@
+{
+    "topicName": "Multi-Tenancy",
+    "cards": [
+        {
+            "id": "multitenancy-1",
+            "question": "What is a tenant in a software system?",
+            "answer": "A tenant is a logical customer or organizational boundary with its own data, members, configuration, and access policies. It is often a company or workspace rather than a single user, and one user can belong to multiple tenants.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "multitenancy-2",
+            "question": "How do single-tenant and multi-tenant architectures differ?",
+            "answer": "A single-tenant deployment serves one tenant, while a multi-tenant system serves multiple tenants with shared components. Sharing can reduce cost and simplify operations, but requires explicit data isolation, tenant-aware authorization, and resource controls. Hybrid designs dedicate selected components to individual tenants.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "multitenancy-3",
+            "question": "What are common database isolation models for tenants?",
+            "answer": "Use shared tables with tenant_id, separate schemas, or separate databases. Shared tables are economical but need rigorous row isolation; separate schemas add namespace separation; separate databases simplify some isolation and recovery needs but increase operational overhead. Actual security depends on permissions and configuration.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "multitenancy-4",
+            "question": "How should an application establish the active tenant for a request?",
+            "answer": "Authenticate the caller, resolve the requested tenant, and verify membership and permission for that tenant on the server. A tenant ID in a URL, header, or request body is a selector, not proof of access. Propagate validated tenant context to downstream operations.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "multitenancy-5",
+            "question": "Where must tenant isolation be enforced beyond database queries?",
+            "answer": "Include tenant identity in shared cache keys, object-storage authorization, search filters, queued jobs, and event processing. Scope identifiers and access checks consistently across services. A tenant filter in the primary database does not prevent leaks through another storage or delivery path.",
+            "questionImage": "",
+            "answerImage": ""
+        },
+        {
+            "id": "multitenancy-6",
+            "question": "What is the noisy-neighbor problem in a multi-tenant system?",
+            "answer": "One tenant consumes enough shared CPU, memory, storage, connections, or throughput to degrade service for others. Mitigate it with per-tenant quotas, rate limits, fair scheduling, concurrency limits, and stronger resource isolation where needed. Monitor usage and latency per tenant.",
+            "questionImage": "",
+            "answerImage": ""
+        }
+    ]
+}
